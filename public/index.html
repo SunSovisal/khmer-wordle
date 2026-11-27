@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ល្បែង · Games by Sun Sovisal</title>
+<meta name="description" content="Small Khmer games to play in your browser. ល្បែងខ្មែរតូចៗ សម្រាប់លេងកម្សាន្ត។">
+<meta name="theme-color" content="#E9EEF2">
+<link rel="canonical" href="https://game.sunsovisal.com/">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<!-- Link previews (Telegram, Facebook, Messenger, X, Discord). Image URLs must be absolute. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="game.sunsovisal.com">
+<meta property="og:title" content="ល្បែង · Games by Sun Sovisal">
+<meta property="og:description" content="Small Khmer games to play in your browser. ល្បែងខ្មែរតូចៗ សម្រាប់លេងកម្សាន្ត។">
+<meta property="og:url" content="https://game.sunsovisal.com/">
+<meta property="og:image" content="https://game.sunsovisal.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ល្បែង: Games by Sun Sovisal">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="km_KH">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ល្បែង · Games by Sun Sovisal">
+<meta name="twitter:description" content="Small Khmer games to play in your browser. ល្បែងខ្មែរតូចៗ សម្រាប់លេងកម្សាន្ត។">
+<meta name="twitter:image" content="https://game.sunsovisal.com/og-image.png">
+
+<script src="assets/theme-init.js?v=1"></script>
+<style>
+@font-face { font-family: "Pixel UI"; font-display: swap; src: url(assets/fonts/peak-pixel-khmer.woff2) format("woff2"); unicode-range: U+1780-17FF, U+19E0-19FF, U+200C-200D, U+25CC; }
+@font-face { font-family: "Pixel UI"; font-display: swap; src: url(assets/fonts/pixelify-sans-latin-400-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+20AC, U+2122, U+2212, U+FEFF, U+FFFD; }
+@font-face { font-family: "Peak Pixel Display"; font-display: swap; src: url(assets/fonts/peak-pixel-display.woff2) format("woff2"); }
+@font-face { font-family: "Kantumruy Pro"; font-display: swap; src: url(assets/fonts/kantumruy-pro-khmer-400-normal.woff2) format("woff2"); unicode-range: U+1780-17FF, U+25CC; }
+
+:root {
+  --mist: #E9EEF2; --ink: #17233A; --ink-soft: #55627A; --paper: #FFFFFF; --line: #B9C3CF;
+  --lotus: #B8325A; --correct: #2E7454; --present: #D98A1F; --absent: #6E7685;
+  color-scheme: light;
+  font-family: "Pixel UI", "Kantumruy Pro", system-ui, sans-serif; font-synthesis: none;
+  color: var(--ink); background: var(--mist); -webkit-text-size-adjust: 100%;
+}
+:root[data-theme="dark"] {
+  --mist: #111A29; --ink: #E6EBF2; --ink-soft: #9AA6BA; --paper: #1B2537; --line: #3A475D;
+  --lotus: #E0668B; --correct: #2F8A60; --present: #C98426; --absent: #3E4859; color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --mist: #111A29; --ink: #E6EBF2; --ink-soft: #9AA6BA; --paper: #1B2537; --line: #3A475D;
+    --lotus: #E0668B; --correct: #2F8A60; --present: #C98426; --absent: #3E4859; color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--mist); }
+button, a { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--lotus); outline-offset: 3px; }
+
+.page {
+  max-width: 680px; min-height: 100vh; min-height: 100dvh; margin: 0 auto;
+  padding: max(16px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
+  display: flex; flex-direction: column; gap: clamp(28px, 6vh, 56px);
+}
+.top { display: flex; justify-content: flex-end; gap: 6px; }
+.icon-btn {
+  height: 38px; min-width: 38px; padding: 0; border-radius: 19px; border: 1.5px solid var(--line);
+  background: transparent; display: grid; place-items: center;
+}
+.lang-btn { padding: 0 12px; font-size: 15px; line-height: 1; }
+#btn-theme .i-sun, #btn-theme.is-dark .i-moon { display: none; }
+#btn-theme.is-dark .i-sun { display: block; }
+
+.hero h1 { margin: 0; font-family: "Peak Pixel Display", "Pixel UI", serif; font-weight: 400; font-size: clamp(64px, 20vw, 120px); line-height: 1.4; color: var(--lotus); }
+.hero p { margin: 4px 0 0; font-size: clamp(18px, 4.6vw, 24px); line-height: 1.6; }
+.hero .sub { color: var(--ink-soft); font-size: clamp(15px, 3.8vw, 18px); }
+html:lang(km) .hero p { line-height: 1.9; }
+
+.games { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+.game {
+  display: grid; grid-template-columns: auto 1fr; gap: clamp(16px, 4vw, 28px); align-items: center;
+  padding: clamp(16px, 4vw, 24px); border-radius: 16px; background: var(--paper);
+  text-decoration: none; border: 2px solid transparent;
+}
+a.game:hover { border-color: var(--lotus); }
+.game h2 { margin: 0; font-family: "Peak Pixel Display", "Pixel UI", serif; font-weight: 400; font-size: 34px; line-height: 1.5; color: var(--lotus); }
+.game .name { margin: 0; font-size: 17px; }
+.game .desc { margin: 6px 0 12px; font-size: 15px; line-height: 1.6; color: var(--ink-soft); }
+html:lang(km) .game .desc { line-height: 1.9; }
+.play { display: inline-block; padding: 8px 18px; border-radius: 8px; background: var(--ink); color: var(--mist); font-size: 16px; }
+.game.soon { background: transparent; border: 2px dashed var(--line); grid-template-columns: 1fr; text-align: center; color: var(--ink-soft); font-size: 15px; }
+
+/* the game's own stacked tiles, as its picture */
+.mini { --t: clamp(34px, 9vw, 46px); display: grid; gap: 4px; grid-template-columns: repeat(3, var(--t)); grid-template-rows: var(--t) calc(var(--t) * .62); }
+.mini span {
+  display: grid; place-items: center; border-radius: 6px; color: #fff; background: var(--correct);
+  font-family: "Kantumruy Pro", sans-serif; font-size: calc(var(--t) * .46); line-height: 1;
+}
+.mini .sub { grid-column: 2; grid-row: 2; border-radius: 3px 3px 10px 10px; font-size: calc(var(--t) * .36); }
+
+footer { margin-top: auto; font-size: 14px; color: var(--ink-soft); display: flex; flex-wrap: wrap; gap: 6px 16px; }
+footer a { color: var(--lotus); text-underline-offset: 3px; }
+
+@media (max-width: 420px) {
+  .game { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="top">
+    <button class="icon-btn lang-btn" id="btn-lang" data-t="switchLang" data-t-aria="switchLangAria">ខ្មែរ</button>
+    <button class="icon-btn" id="btn-theme" aria-label="Switch to dark mode">
+      <svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </header>
+
+  <section class="hero">
+    <h1>ល្បែង</h1>
+    <p data-t="tagline">Small Khmer games to play in your browser.</p>
+    <p class="sub" data-t="byline">Made by Sun Sovisal</p>
+  </section>
+
+  <ul class="games">
+    <li>
+      <a class="game" href="/khmer-wordle/">
+        <div class="mini" aria-hidden="true"><span>◌េ</span><span>ក</span><span>ង</span><span class="sub">ម</span></div>
+        <div>
+          <h2>ពាក្យ</h2>
+          <p class="name">Khmer Wordle</p>
+          <p class="desc" data-t="wordleDesc">Guess the Khmer word of the day in six tries. Subscripts and vowels sit where you see them.</p>
+          <span class="play" data-t="play">Play</span>
+        </div>
+      </a>
+    </li>
+    <li><div class="game soon" data-t="soon">More games coming soon</div></li>
+  </ul>
+
+  <footer>
+    <a href="https://sunsovisal.com" data-t="site">sunsovisal.com</a>
+    <a href="https://github.com/SunSovisal">GitHub</a>
+  </footer>
+</div>
+
+<script src="assets/home.js?v=1"></script>
+</body>
+</html>

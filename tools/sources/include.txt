@@ -1,0 +1,8 @@
+# One word per line: real nouns, verbs or adjectives that the automatic checks wrongly drop.
+# They still have to fit the board (4 to 6 tiles) to become daily answers.
+ក្រោក
+ទាស់
+យ៉ាប់
+ភ្លាត់
+សតវត្ស
+ដំឡើង

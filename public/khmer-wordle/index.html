@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ពាក្យ · Khmer Wordle</title>
+<meta name="description" content="Guess the Khmer word of the day in six tries. ទាយពាក្យខ្មែរប្រចាំថ្ងៃ ក្នុង ៦ ដង។">
+<meta name="theme-color" content="#E9EEF2">
+<link rel="canonical" href="https://game.sunsovisal.com/khmer-wordle/">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<!-- Link previews (Telegram, Facebook, Messenger, X, Discord). Image URLs must be absolute. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="game.sunsovisal.com">
+<meta property="og:title" content="ពាក្យ · Khmer Wordle">
+<meta property="og:description" content="Guess the Khmer word of the day in six tries. ទាយពាក្យខ្មែរប្រចាំថ្ងៃ ក្នុង ៦ ដង។">
+<meta property="og:url" content="https://game.sunsovisal.com/khmer-wordle/">
+<meta property="og:image" content="https://game.sunsovisal.com/khmer-wordle/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ពាក្យ Khmer Wordle: a solved board for the word ក្មេង">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="km_KH">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ពាក្យ · Khmer Wordle">
+<meta name="twitter:description" content="Guess the Khmer word of the day in six tries. ទាយពាក្យខ្មែរប្រចាំថ្ងៃ ក្នុង ៦ ដង។">
+<meta name="twitter:image" content="https://game.sunsovisal.com/khmer-wordle/og-image.png">
+<script src="theme-init.js?v=6"></script>
+<!-- bump ?v= after changing these files, so browsers load the new version -->
+<link rel="stylesheet" href="style.css?v=7">
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <h1 class="title"><span class="km-title">ពាក្យ</span><span class="en-title" data-i18n="subtitle">Khmer Wordle</span></h1>
+    <div class="top-actions">
+      <button class="icon-btn lang-btn" id="btn-lang" data-i18n="switchLang" data-i18n-aria="switchLangAria">ខ្មែរ</button>
+      <button class="icon-btn" id="btn-theme" aria-label="Switch to dark mode">
+        <svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <button class="icon-btn" id="btn-help" data-i18n-aria="help" aria-label="How to play">?</button>
+      <button class="icon-btn" id="btn-stats" data-i18n-aria="stats" aria-label="Statistics">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 20V11M12 20V4M19 20v-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <p class="mode-line" id="mode-line"></p>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <main class="boards" id="boards" data-i18n-aria="guesses" aria-label="Guesses"></main>
+
+  <section class="panel" id="panel">
+    <div class="keys" id="keys" data-i18n-aria="keyboard" aria-label="Khmer keyboard"></div>
+  </section>
+
+  <section class="panel end" id="end" hidden>
+    <p class="end-result" id="end-result"></p>
+    <p class="end-word" id="end-word"></p>
+    <div class="end-actions">
+      <button class="act act-main" id="btn-share" data-i18n="share">Share result</button>
+      <button class="act" id="btn-practice">Play a random word</button>
+    </div>
+    <p class="end-next" id="end-next"></p>
+    <a class="more-link" href="/" data-i18n="moreGames">More games</a>
+  </section>
+</div>
+
+<dialog id="dlg-help" aria-labelledby="help-title">
+  <form method="dialog" class="dlg">
+    <button class="dlg-close" data-i18n-aria="close" aria-label="Close">×</button>
+    <h2 id="help-title" data-i18n="help">How to play</h2>
+    <p data-i18n="helpP1">Guess the Khmer word in six tries. The board shows the word's shape: letters sit in the row in the order you see them, and each subscript sits in the small box under its letter.</p>
+    <div class="example" data-i18n-aria="example" aria-label="Example: ក្មេង">
+      <div class="board ex" style="--cols:3;--rows:2">
+        <div class="tile s-correct" style="grid-column:1;grid-row:1">◌េ</div>
+        <div class="tile s-present" style="grid-column:2;grid-row:1">ក</div>
+        <div class="tile s-absent" style="grid-column:3;grid-row:1">ង</div>
+        <div class="tile sub s-absent" style="grid-column:2;grid-row:2">ម</div>
+      </div>
+    </div>
+    <ul class="legend">
+      <li><span class="sw s-correct"></span><span data-i18n="legendCorrect">Right letter, right box</span></li>
+      <li><span class="sw s-present"></span><span data-i18n="legendPresent">In the word, different box</span></li>
+      <li><span class="sw s-absent"></span><span data-i18n="legendAbsent">Not in the word</span></li>
+    </ul>
+    <p data-i18n="helpP2">Tap a box, then a key. The keyboard is the iPhone Khmer layout. Keys that can't make a real word with what you've placed are greyed out, so every guess you finish is a real word.</p>
+    <p data-i18n="helpP3">For a subscript, tap ្ to jump to the box under the letter, then tap the consonant. ⇧ shows more letters, and ឥ shows the rare vowels and signs.</p>
+    <p data-i18n="helpVowels">Vowels that wrap around a letter (ើ ោ ៅ ៀ ឿ) are one key each and fill one box, after the letter. Don't build them from pieces like េ + ី.</p>
+    <p class="muted" data-i18n="helpNote">A new word every day at midnight. Subscripts are shown as full letters so ្ដ and ្ត don't get mixed up.</p>
+  </form>
+</dialog>
+
+<dialog id="dlg-stats" aria-labelledby="stats-title">
+  <form method="dialog" class="dlg">
+    <button class="dlg-close" data-i18n-aria="close" aria-label="Close">×</button>
+    <h2 id="stats-title" data-i18n="statsTitle">Your daily games</h2>
+    <div class="stats" id="stats"></div>
+    <h3 data-i18n="triesTitle">Tries to solve</h3>
+    <div class="dist" id="dist"></div>
+  </form>
+</dialog>
+
+<script src="i18n.js?v=7"></script>
+<script src="words.js?v=7"></script>
+<script src="game.js?v=7"></script>
+</body>
+</html>
