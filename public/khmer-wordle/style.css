@@ -144,6 +144,7 @@ html:lang(km) .stats span { font-size: 14px; }
 .keys { display: flex; flex-direction: column; gap: clamp(6px, 1.3dvh, 11px); --gap: clamp(3px, 1.2cqi, 7px); }
 .key-row { display: flex; gap: var(--gap); justify-content: center; }
 .key {
+  font-family: var(--word-font);  /* keys use the same readable font as the boxes, not the pixel font */
   position: relative;
   flex: 0 0 calc((100% - 10 * var(--gap)) / 11); height: var(--key-h); padding: 0; border: 0; border-radius: 6px;
   background: var(--keycap); box-shadow: 0 1px 0 rgba(0, 0, 0, .25);
