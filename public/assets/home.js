@@ -5,13 +5,13 @@
       switchLang: "ខ្មែរ", switchLangAria: "ប្ដូរទៅភាសាខ្មែរ", toDark: "Switch to dark mode", toLight: "Switch to light mode",
       tagline: "Small Khmer games to play in your browser.", byline: "Made by Sun Sovisal",
       wordleDesc: "Guess the Khmer word of the day in six tries. Subscripts and vowels sit where you see them.",
-      play: "Play", soon: "More games coming soon", site: "sunsovisal.com", title: "ល្បែង · Games by Sun Sovisal"
+      play: "Play", soon: "More games coming soon", site: "sunsovisal.com", title: "ល្បែង · Khmer word games by Sun Sovisal"
     },
     km: {
       switchLang: "EN", switchLangAria: "Switch to English", toDark: "ប្ដូរទៅផ្ទៃងងឹត", toLight: "ប្ដូរទៅផ្ទៃភ្លឺ",
       tagline: "ល្បែងខ្មែរតូចៗ សម្រាប់លេងកម្សាន្តលើកម្មវិធីរុករក។", byline: "បង្កើតដោយ Sun Sovisal",
       wordleDesc: "ទាយពាក្យខ្មែរប្រចាំថ្ងៃឱ្យត្រូវក្នុងប្រាំមួយដង។ ជើង និងស្រៈ ស្ថិតនៅកន្លែងដែលអ្នកមើលឃើញ។",
-      play: "លេង", soon: "ល្បែងថ្មីៗនឹងមកដល់ឆាប់ៗ", site: "sunsovisal.com", title: "ល្បែង · ល្បែងខ្មែរ ដោយ Sun Sovisal"
+      play: "លេង", soon: "ល្បែងថ្មីៗនឹងមកដល់ឆាប់ៗ", site: "sunsovisal.com", title: "ល្បែង · ល្បែងពាក្យខ្មែរ ដោយ Sun Sovisal"
     }
   };
   var store = {

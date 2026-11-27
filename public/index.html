@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ល្បែង · Games by Sun Sovisal</title>
-<meta name="description" content="Small Khmer games to play in your browser. ល្បែងខ្មែរតូចៗ សម្រាប់លេងកម្សាន្ត។">
+<title>ល្បែង · Khmer word games by Sun Sovisal</title>
+<meta name="description" content="Free Khmer word games to play in your browser, including ពាក្យ (Khmer Wordle). ល្បែងពាក្យខ្មែរ លេងដោយឥតគិតថ្លៃ។">
 <meta name="theme-color" content="#E9EEF2">
 <link rel="canonical" href="https://game.sunsovisal.com/">
 <link rel="icon" type="image/png" href="favicon.png">
@@ -28,10 +28,30 @@
 <meta name="twitter:image" content="https://game.sunsovisal.com/og-image.png">
 
 <script src="assets/theme-init.js?v=1"></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebSite",
+ "name": "ល្បែង · Khmer word games",
+ "url": "https://game.sunsovisal.com/",
+ "inLanguage": [
+  "km",
+  "en"
+ ],
+ "author": {
+  "@type": "Person",
+  "name": "Sun Sovisal",
+  "url": "https://sunsovisal.com",
+  "sameAs": [
+   "https://github.com/SunSovisal"
+  ]
+ }
+}
+</script>
 <style>
 @font-face { font-family: "Pixel UI"; font-display: swap; src: url(assets/fonts/peak-pixel-khmer.woff2) format("woff2"); unicode-range: U+1780-17FF, U+19E0-19FF, U+200C-200D, U+25CC; }
 @font-face { font-family: "Pixel UI"; font-display: swap; src: url(assets/fonts/pixelify-sans-latin-400-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+20AC, U+2122, U+2212, U+FEFF, U+FFFD; }
-@font-face { font-family: "Peak Pixel Display"; font-display: swap; src: url(assets/fonts/peak-pixel-display.woff2) format("woff2"); }
+@font-face { font-family: "Peak Pixel Display"; font-display: swap; src: url(assets/fonts/peak-pixel-display.woff2) format("woff2"); unicode-range: U+1780-17FF, U+19E0-19FF, U+200C-200D, U+25CC; }
 @font-face { font-family: "Kantumruy Pro"; font-display: swap; src: url(assets/fonts/kantumruy-pro-khmer-400-normal.woff2) format("woff2"); unicode-range: U+1780-17FF, U+25CC; }
 
 :root {
@@ -98,6 +118,11 @@ html:lang(km) .game .desc { line-height: 1.9; }
 }
 .mini .sub { grid-column: 2; grid-row: 2; border-radius: 3px 3px 10px 10px; font-size: calc(var(--t) * .36); }
 
+.about { font-size: 15px; line-height: 1.7; color: var(--ink-soft); }
+.about h2 { margin: 0 0 6px; font-family: "Peak Pixel Display", "Pixel UI", serif; font-weight: 400; font-size: 26px; line-height: 1.6; color: var(--ink); }
+.about p { margin: 0 0 10px; max-width: 62ch; }
+.about p:lang(km) { line-height: 1.95; }
+
 footer { margin-top: auto; font-size: 14px; color: var(--ink-soft); display: flex; flex-wrap: wrap; gap: 6px 16px; }
 footer a { color: var(--lotus); text-underline-offset: 3px; }
 
@@ -137,12 +162,18 @@ footer a { color: var(--lotus); text-underline-offset: 3px; }
     <li><div class="game soon" data-t="soon">More games coming soon</div></li>
   </ul>
 
+  <section class="about" aria-labelledby="about-title">
+    <h2 id="about-title">ពាក្យ · Khmer Wordle</h2>
+    <p lang="km">ពាក្យ គឺជាល្បែងទាយពាក្យខ្មែរប្រចាំថ្ងៃ ដូចល្បែង Wordle។ អ្នកមានឱកាសប្រាំមួយដងដើម្បីទាយពាក្យ ហើយប្រអប់នីមួយៗប្ដូរពណ៌ ដើម្បីប្រាប់ថាអក្សរនោះត្រូវ មានក្នុងពាក្យ ឬមិនមាន។ ជើងអក្សរ និងស្រៈ ស្ថិតនៅកន្លែងដែលអ្នកមើលឃើញ ហើយក្ដារចុចប្រើប្លង់ខ្មែររបស់ iPhone។ មានពាក្យថ្មីរៀងរាល់ថ្ងៃ លេងដោយឥតគិតថ្លៃ មិនចាំបាច់ចុះឈ្មោះ។</p>
+    <p lang="en">ពាក្យ (Khmer Wordle) is a daily word game in Khmer, like Wordle. You get six tries to guess the word, and the boxes change colour to show which letters are right, in the word, or not in it. Subscripts and vowels sit where you see them, and the keyboard uses the iPhone Khmer layout. A new word every day, free, with no sign-up.</p>
+  </section>
+
   <footer>
     <a href="https://sunsovisal.com" data-t="site">sunsovisal.com</a>
     <a href="https://github.com/SunSovisal">GitHub</a>
   </footer>
 </div>
 
-<script src="assets/home.js?v=1"></script>
+<script src="assets/home.js?v=2"></script>
 </body>
 </html>

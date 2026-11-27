@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ពាក្យ · Khmer Wordle</title>
-<meta name="description" content="Guess the Khmer word of the day in six tries. ទាយពាក្យខ្មែរប្រចាំថ្ងៃ ក្នុង ៦ ដង។">
+<title>ពាក្យ · Khmer Wordle | ល្បែងទាយពាក្យខ្មែរប្រចាំថ្ងៃ</title>
+<meta name="description" content="Khmer Wordle: guess the Khmer word of the day in six tries. Subscripts and vowels sit where you see them. ល្បែងទាយពាក្យខ្មែរប្រចាំថ្ងៃ ក្នុង ៦ ដង។">
 <meta name="theme-color" content="#E9EEF2">
 <link rel="canonical" href="https://game.sunsovisal.com/khmer-wordle/">
 <link rel="icon" type="image/png" href="favicon.png">
@@ -29,6 +29,41 @@
 <script src="theme-init.js?v=6"></script>
 <!-- bump ?v= after changing these files, so browsers load the new version -->
 <link rel="stylesheet" href="style.css?v=7">
+<!-- Structured data: tells search engines this is a free word game (data only, not run as code) -->
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "ពាក្យ · Khmer Wordle",
+ "alternateName": [
+  "Khmer Wordle",
+  "Wordle Khmer",
+  "ល្បែងទាយពាក្យខ្មែរ"
+ ],
+ "url": "https://game.sunsovisal.com/khmer-wordle/",
+ "image": "https://game.sunsovisal.com/khmer-wordle/og-image.png",
+ "description": "A daily Khmer word game: guess the word in six tries. ល្បែងទាយពាក្យខ្មែរប្រចាំថ្ងៃ។",
+ "applicationCategory": "GameApplication",
+ "genre": "Word game",
+ "operatingSystem": "Any",
+ "browserRequirements": "Requires JavaScript",
+ "inLanguage": [
+  "km",
+  "en"
+ ],
+ "isAccessibleForFree": true,
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "author": {
+  "@type": "Person",
+  "name": "Sun Sovisal",
+  "url": "https://sunsovisal.com"
+ }
+}
+</script>
 </head>
 <body>
 <div class="app">
@@ -105,6 +140,6 @@
 
 <script src="i18n.js?v=7"></script>
 <script src="words.js?v=7"></script>
-<script src="game.js?v=7"></script>
+<script src="game.js?v=8"></script>
 </body>
 </html>

@@ -71,7 +71,7 @@
     document.documentElement.lang = lang;
     document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = tr(el.dataset.i18n); });
     document.querySelectorAll("[data-i18n-aria]").forEach(el => el.setAttribute("aria-label", tr(el.dataset.i18nAria)));
-    document.title = lang === "km" ? "ពាក្យ · ល្បែងទាយពាក្យខ្មែរ" : "ពាក្យ · Khmer Wordle";
+    document.title = lang === "km" ? "ពាក្យ · ល្បែងទាយពាក្យខ្មែរប្រចាំថ្ងៃ | Khmer Wordle" : "ពាក្យ · Khmer Wordle | ល្បែងទាយពាក្យខ្មែរប្រចាំថ្ងៃ";
     updateThemeBtn();
   }
   function switchLang() {
